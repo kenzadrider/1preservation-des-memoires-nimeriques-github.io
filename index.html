@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mémoire vive · préservation numérique</title>
+  <!-- identité visuelle : élégante, technique, minérale & numérique -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,500;0,700;1,400&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background-color: #f4f2ed;
+      background-image: 
+        radial-gradient(at 20% 30%, rgba(190, 205, 215, 0.4) 0px, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(140, 160, 170, 0.03) 0px, rgba(140, 160, 170, 0.03) 2px, transparent 2px, transparent 8px);
+      font-family: 'Archivo', sans-serif;
+      color: #1b2b36;
+      line-height: 1.6;
+    }
+
+    /* ===== header sculptural ===== */
+    .cristal-header {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background: #102a33;
+      background: linear-gradient(145deg, #0f2835 0%, #1e4051 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+      margin-bottom: -4rem;
+      padding: 3rem 2rem 8rem;
+      color: #f0f6fa;
+      border-bottom: 3px solid #dbbb7b;
+    }
+
+    .cristal-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      text-transform: uppercase;
+      background: linear-gradient(125deg, #fff6e8, #e0eefc, #bfddf5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 10px 20px #00000050);
+      margin-bottom: 1.5rem;
+    }
+
+    .cristal-header .anchrage {
+      font-size: 1.4rem;
+      font-weight: 300;
+      max-width: 750px;
+      background: rgba(10, 30, 40, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 1rem 2.5rem;
+      border-radius: 70px;
+      border: 1px solid #b5b69e;
+      color: #ece7d9;
+      margin-top: 1rem;
+    }
+
+    /* ===== menu flottant / bloc de navigation ===== */
+    .menubar {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      margin: 0 2rem 3rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .menu-panels {
+      background: rgba(25, 40, 50, 0.75);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid #b5bfb0;
+      border-radius: 70px;
+      padding: 0.8rem 2rem;
+      box-shadow: 0 20px 35px -8px #0510167a, inset 0 1px 2px #ffffff50;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem 2.2rem;
+    }
+
+    .menu-panels a {
+      color: #f2f1e6;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: 0 2px 4px #00000030;
+    }
+
+    .menu-panels a i {
+      font-style: normal;
+      font-size: 1.2rem;
+      filter: drop-shadow(0 2px 2px black);
+    }
+
+    .menu-panels a:hover {
+      border-bottom-color: #d6b17e;
+      transform: translateY(-2px);
+      color: white;
+    }
+
+    /* ===== conteneur principal ===== */
+    .chapters {
+      max-width: 1300px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+    }
+
+    /* chaque chapitre = dalle minérale */
+    .chapter {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid #b8c9cf;
+      border-radius: 60px 60px 60px 20px;
+      padding: 3rem 3rem;
+      margin: 5rem 0;
+      box-shadow: 0 30px 40px -25px #0f2635, 0 0 0 1px #ffffffb0 inset;
+      transition: transform 0.2s ease, box-shadow 0.3s;
+      scroll-margin-top: 110px;
+    }
+
+    .chapter:hover {
+      transform: scale(1.01);
+      box-shadow: 0 40px 50px -25px #020f17;
+      border-color: #cbb38a;
+    }
+
+    .chapter h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 2.2rem;
+      color: #173f4f;
+      border-left: 10px solid #c49a6c;
+      padding-left: 2rem;
+      word-break: break-word;
+    }
+
+    .chapter h2 span {
+      background: #1b4456;
+      color: white;
+      border-radius: 80px;
+      font-size: 1.8rem;
+      width: 70px;
+      height: 70px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 0 #0d2a33;
+    }
+
+    .chapter h3 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #254e62;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .chapter h4 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #3d5a6b;
+      margin: 1.8rem 0 0.6rem;
+    }
+
+    .chapter p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #1f3b48;
+    }
+
+    .chapter ul, .chapter ol {
+      margin: 1rem 0 2rem 2.5rem;
+    }
+
+    .chapter li {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* carte méthode spécifique */
+    .method-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0 1rem;
+    }
+
+    .method-block {
+      background: rgba(25, 55, 70, 0.1);
+      border-radius: 40px;
+      padding: 2rem 1.8rem;
+      border: 1px solid #bccfcf;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 12px 20px -15px #061b24;
+      transition: all 0.2s;
+    }
+
+    .method-block:hover {
+      background: #e3ecf1;
+      border-color: #ac8f64;
+    }
+
+    .method-block .method-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .method-block h4 {
+      margin-top: 0;
+      color: #0c3f52;
+    }
+
+    .badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.8rem 0;
+    }
+
+    .badge {
+      background: #1b4456;
+      color: #e9eef1;
+      padding: 0.4rem 1.6rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      border: 1px solid #69818b;
+      box-shadow: inset 0 -3px 0 #0f2b34;
+    }
+
+    /* citation / extrait visuel */
+    .pillar {
+      background: #173d4b;
+      color: #f3ead9;
+      border-radius: 40px;
+      padding: 3rem;
+      margin: 3rem 0;
+      box-shadow: 0 20px 30px -15px #03121b;
+      border: 1px solid #c6b07b;
+    }
+
+    .pillar p {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #ffeecd;
+    }
+
+    /* ===== footer graphique ===== */
+    .layer-footer {
+      background: #0c242f;
+      border-top: 8px solid #b68f5a;
+      color: #cbdde6;
+      padding: 4rem 2rem;
+      clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .layer-footer a {
+      color: #eace9b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .layer-footer .footer-quote {
+      max-width: 800px;
+      margin: 2rem auto;
+      font-style: italic;
+      color: #b8cfd9;
+    }
+
+    /* adaptations mobiles */
+    @media (max-width: 700px) {
+      .chapter { padding: 2rem 1.5rem; }
+      .chapter h2 { font-size: 2rem; }
+      .menubar { margin: 0 0.5rem; }
+      .menu-panels { padding: 0.6rem 1rem; gap: 0.8rem; }
+      .cristal-header { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER fort, sans référence au document -->
+  <header class="cristal-header">
+    <h1>PRÉSERVER<br>LA MÉMOIRE NUMÉRIQUE</h1>
+    <div class="anchrage">stratégies · migrations · émulation · intégrité · héritage</div>
+  </header>
+
+  <!-- menu épuré : seulement les parties détaillées (méthodes principalement) -->
+  <div class="menubar">
+    <div class="menu-panels">
+      <a href="#definitions"><i>📌</i>Définitions</a>
+      <a href="#caracteristiques"><i>🧬</i>Caractéristiques</a>
+      <a href="#methodes-essentielles"><i>⚙️</i>Méthodes</a>
+      <a href="#migration"><i>🔄</i>Migration</a>
+      <a href="#emulation"><i>🎮</i>Émulation</a>
+      <a href="#conservation-physique"><i>💾</i>Conservation</a>
+      <a href="#redondance"><i>☁️</i>Redondance</a>
+      <a href="#formats"><i>🔣</i>Formats</a>
+      <a href="#politique"><i>📋</i>Politique</a>
+    </div>
+  </div>
+
+  <main class="chapters">
+
+    <!-- DÉFINITIONS (brève) -->
+    <section id="definitions" class="chapter">
+      <h2><span>①</span> Définitions & vision</h2>
+      <p><strong>Préserver la mémoire numérique</strong>, c’est garantir un accès continu aux objets numériques — documents, œuvres, données, logiciels — aussi longtemps que nécessaire, au-delà des limites des supports et des mutations technologiques. C’est un engagement culturel et scientifique.</p>
+      <div class="badge-container">
+        <span class="badge">accès à long terme</span>
+        <span class="badge">intégrité</span>
+        <span class="badge">authenticité</span>
+        <span class="badge">communauté désignée</span>
+      </div>
+    </section>
+
+    <!-- CARACTÉRISTIQUES SPÉCIFIQUES -->
+    <section id="caracteristiques" class="chapter">
+      <h2><span>②</span> Spécificités du support numérique</h2>
+      <p>L’information numérique est inséparable de son environnement matériel et logiciel. Sans médiation, elle reste invisible. Elle cumule trois fragilités :</p>
+      <ul>
+        <li><strong>physique</strong> : dégradation des supports (disques, bandes, mémoires flash).</li>
+        <li><strong>logique</strong> : obsolescence des formats, des systèmes d’exploitation, des applications.</li>
+        <li><strong>organisationnelle</strong> : perte de contexte, métadonnées manquantes.</li>
+      </ul>
+    </section>
+
+    <!-- MÉTHODES GLOBALES -->
+    <section id="methodes-essentielles" class="chapter">
+      <h2><span>③</span> Panorama des méthodes</h2>
+      <p>Trois grandes familles d’actions se complètent pour assurer la pérennité des collections numériques.</p>
+      <div class="method-card">
+        <div class="method-block">
+          <div class="method-icon">🔄</div>
+          <h4>Migration</h4>
+          <p>Convertir les fichiers vers des formats plus récents ou plus stables. Opération périodique qui préserve le contenu mais peut altérer la forme.</p>
+        </div>
+        <div class="method-block">
+          <div class="method-icon">🕹️</div>
+          <h4>Émulation</h4>
+          <p>Reconstituer l’environnement originel (matériel + logiciel) pour exécuter ou visualiser l’objet tel qu’il était.</p>
+        </div>
+        <div class="method-block">
+          <div class="method-icon">💾</div>
+          <h4>Conservation du matériel</h4>
+          <p>Préserver des machines anciennes, des lecteurs, des systèmes — approche muséale, souvent complémentaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIGRATION (détail) -->
+    <section id="migration" class="chapter">
+      <h2><span>④</span> Migration : renouvellement contrôlé</h2>
+      <p>La migration transforme les fichiers d’un format obsolète vers un format cible plus pérenne. Elle peut concerner le support (rafraîchissement) ou le format logique.</p>
+      <h4>Bonnes pratiques</h4>
+      <ul>
+        <li>Conserver une copie du fichier original.</li>
+        <li>Documenter chaque opération de migration (date, outil, paramètres).</li>
+        <li>Vérifier l’intégrité après migration (empreinte, ouverture visuelle).</li>
+      </ul>
+      <h4>Exemples de chaînes de migration</h4>
+      <ul>
+        <li>.doc → .odt → PDF/A</li>
+        <li>.psd → .tiff (non compressé)</li>
+        <li>Base de données propriétaire → SIARD + CSV</li>
+      </ul>
+      <div class="pillar">
+        <p>« La migration est une respiration : on change l’écrin pour sauver le texte. »</p>
+      </div>
+    </section>
+
+    <!-- ÉMULATION -->
+    <section id="emulation" class="chapter">
+      <h2><span>⑤</span> Émulation : rejouer le passé</h2>
+      <p>L’émulation recrée un environnement informatique compatible avec l’objet numérique original. Particulièrement adaptée aux logiciels, jeux vidéo, œuvres interactives.</p>
+      <h4>Types d’émulation</h4>
+      <ul>
+        <li><strong>Émulation matérielle</strong> : virtualisation d’un processeur, d’un chipset.</li>
+        <li><strong>Émulation de système d’exploitation</strong> (machine virtuelle).</li>
+        <li><strong>Émulation d’application</strong> (ex: lecteur Flash).</li>
+      </ul>
+      <p>L’avantage : l’objet original reste intact. L’inconvénient : dépendance à l’émulateur, qui doit lui-même être préservé.</p>
+    </section>
+
+    <!-- CONSERVATION PHYSIQUE (matériel) -->
+    <section id="conservation-physique" class="chapter">
+      <h2><span>⑥</span> Conservation des supports & machines</h2>
+      <p>Pour certaines archives, la stratégie inclut la préservation du matériel de lecture : claviers, ordinateurs, console, lecteurs de disquettes. Ces pièces deviennent elles-mêmes des artefacts.</p>
+      <ul>
+        <li>Nécessite des conditions climatiques stables, du personnel formé.</li>
+        <li>Souvent combinée avec l’émulation (on émule quand la machine est trop fragile).</li>
+      </ul>
+    </section>
+
+    <!-- REDONDANCE / LOCKSS -->
+    <section id="redondance" class="chapter">
+      <h2><span>⑦</span> Redondance & réplication</h2>
+      <p>« Lots of Copies Keep Stuff Safe » — multiplier les copies géographiquement dispersées, sur supports variés, avec vérifications régulières.</p>
+      <h4>Niveaux de redondance</h4>
+      <ul>
+        <li>Copie locale + copie distante (cloud ou partenaire).</li>
+        <li>Utilisation de systèmes de fichiers versionnés (ex: ZFS, Ceph).</li>
+        <li>Intégrité renforcée par des sommes de contrôle (checksums) recalculées périodiquement.</li>
+      </ul>
+    </section>
+
+    <!-- FORMATS ET OBSOLESCENCE -->
+    <section id="formats" class="chapter">
+      <h2><span>⑧</span> Formats : le choix de la durée</h2>
+      <p>La pérennité d’un fichier dépend de son format. Privilégier des spécifications ouvertes, documentées, largement adoptées.</p>
+      <div class="badge-container">
+        <span class="badge">PDF/A (texte fixe)</span>
+        <span class="badge">TIFF (image master)</span>
+        <span class="badge">WAV (audio PCM)</span>
+        <span class="badge">FFV1/MKV (vidéo)</span>
+        <span class="badge">XML (structuré)</span>
+        <span class="badge">CSV (tableaux)</span>
+        <span class="badge">SIARD (bases de données)</span>
+      </div>
+      <h4>Critères de sélection</h4>
+      <ul>
+        <li>Libre de droits / breveté ?</li>
+        <li>Présence d’une spécification complète.</li>
+        <li>Outils de validation (JHOVE, veraPDF).</li>
+        <li>Adoption par une communauté.</li>
+      </ul>
+    </section>
+
+    <!-- POLITIQUE DE PRÉSERVATION -->
+    <section id="politique" class="chapter">
+      <h2><span>⑨</span> Politique & gouvernance</h2>
+      <p>Une politique de préservation définit les responsabilités, les ressources allouées, les priorités (quels objets, quel niveau de service). Elle repose sur une analyse des risques et des coûts.</p>
+      <h4>Éléments clés</h4>
+      <ul>
+        <li>Identification des objets à préserver (valeur probante, informationnelle, patrimoniale).</li>
+        <li>Définition des rôles (archiviste, informaticien, direction).</li>
+        <li>Plan de préservation sur plusieurs années (migrations, contrôles).</li>
+        <li>Arbitrages budgétaires et techniques.</li>
+      </ul>
+      <div class="pillar" style="background: #235265;">
+        <p>« Une politique sans méthode reste un vœu ; une méthode sans politique reste un exploit. »</p>
+      </div>
+    </section>
+
+    <!-- petite ouverture visuelle -->
+    <section style="background: transparent; backdrop-filter: none; border: none; text-align: center; padding: 2rem;">
+      <p style="font-size: 2rem; font-weight: 300; color: #395f73;">⋆  mémoire numérique  ⋆  continuité  ⋆  résilience  ⋆</p>
+    </section>
+  </main>
+
+  <footer class="layer-footer">
+    <p>préserver les mémoires numériques — pratiques, méthodes, héritage</p>
+    <div class="footer-quote">« Ce ne sont pas les bits qui comptent, mais ce qu’ils racontent. »</div>
+    <p style="margin-top: 2rem; font-size: 0.95rem;">conception visuelle · 2025</p>
+  </footer>
+
+  <!-- pas de javascript intrusif, juste une navigation douce -->
+</body>
+</html>
